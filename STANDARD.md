@@ -1,11 +1,13 @@
 # Our Golden Standard — every app, new or existing
 
-Version 4 · December 2026 · applies to Daybook, Kairos Optix, Kairos Journal, Kairos Feeder and every new project.
+Version 5 · December 2026 · applies to Daybook, Kairos Optix, Kairos Journal, Kairos Feeder and every new project.
 
 This file is the rule book. The original lives in `engineering-wiki`; each project keeps a copy of it at its root.
 Each project's own guide (the notes file at its root) keeps only what is special to that project and says at
 the top: **"Follow STANDARD.md; where this guide differs, this guide wins for this project."**
 Rules marked **MUST** block a merge. Rules marked **SHOULD** need a written reason to break.
+The folders this file names — `security/`, `privacy/`, `checklists/`, `templates/`, `decisions/`, `lessons/`,
+`setup/` — are in `engineering-wiki`, not in the project.
 
 ---
 
@@ -116,9 +118,9 @@ Changing the default for a project needs a short written decision (`decisions/` 
 
 ## 6. Security — MUST
 
-The full guide, mapped to the OWASP Top 10, is [`security/README.md`](security/README.md); every new
+The full guide, mapped to the OWASP Top 10, is [`security/README.md`](https://github.com/etherhtun/engineering-wiki/blob/main/security/README.md); every new
 endpoint, sharing feature or outside connection goes through
-[`checklists/security-review.md`](checklists/security-review.md).
+[`checklists/security-review.md`](https://github.com/etherhtun/engineering-wiki/blob/main/checklists/security-review.md).
 
 **Identity and sessions**
 1. Sign-in is a proven provider (Cloudflare Access). We never store passwords or build our own login.
@@ -173,8 +175,8 @@ endpoint, sharing feature or outside connection goes through
 ## 7. Personal data — MUST
 
 The full guide — the life of personal data from collection to deletion, PDPA and GDPR, requests from
-people, and the breach plan — is [`privacy/README.md`](privacy/README.md). A feature that touches personal
-data goes through [`checklists/privacy-review.md`](checklists/privacy-review.md).
+people, and the breach plan — is [`privacy/README.md`](https://github.com/etherhtun/engineering-wiki/blob/main/privacy/README.md). A feature that touches personal
+data goes through [`checklists/privacy-review.md`](https://github.com/etherhtun/engineering-wiki/blob/main/checklists/privacy-review.md).
 
 **Know the data**
 
