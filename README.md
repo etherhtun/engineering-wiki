@@ -9,7 +9,8 @@ Private. Changed only through pull requests, like code.
 | [`security/`](security) | The security guide: threat model, OWASP Top 10 mapping, access control patterns, headers, rate limits, secrets, files, logging, incidents |
 | [`privacy/`](privacy) | The personal data guide: PDPA / GDPR, the life of personal data, data map, retention, requests from people, outside services, breach plan, privacy notice |
 | [`checklists/`](checklists) | Every pull request, every release, security review, privacy review |
-| [`templates/`](templates) | Threat model, data map, incident report — copied into each project |
+| [`templates/`](templates) | Threat model, data map, incident report, privacy notice — copied into each project |
+| [`compliance/`](compliance) | What applies (PDPA…) and what we do not pursue yet, the data protection officer, the evidence log |
 | [`setup/`](setup) | Starting a new project, and the shared lint settings (JavaScript and Python) |
 | [`decisions/`](decisions) | One short file per big choice, and why |
 | [`lessons/`](lessons) | Things that went wrong and the rule each one produced |

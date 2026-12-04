@@ -125,7 +125,8 @@ Every breach is recorded, notifiable or not.
 
 ## 9. Privacy notice
 
-Each app has a short privacy page, reachable before sign-in, in plain words:
+Each app has a short privacy page, reachable before sign-in, in plain words (start from
+`templates/privacy-notice.md`; the contact is the data protection officer in `compliance/README.md`):
 - who we are and the contact for personal data (the data protection officer);
 - what we collect and why, per feature;
 - who else can see it (people you share with; the outside services listed in the data map);
