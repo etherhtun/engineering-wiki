@@ -3,20 +3,22 @@
 // a kind than before, or a function that got more complex than it was. Fixed ones are reported so the baseline can
 // shrink:  node scripts/lint.mjs            check (npm test runs this)
 //          node scripts/lint.mjs --update   write the baseline from the code as it is now (after fixing, never to hide)
-import { ESLint } from 'eslint';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const BASELINE = new URL('../lint-baseline.json', import.meta.url);
-const root = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not .pathname: a folder name with a space arrives as "%20" in a URL and is then not a real path.
+const root = fileURLToPath(new URL('..', import.meta.url));
 
 // A problem's kind: its file, rule and message with the figures taken out ("complexity of #"); its size: the first
-// figure in the message (a complexity, a depth, a count of parameters), so a function that grows is caught.
+// figure in the message (a complexity, a depth, a count of parameters), so a function that grows is caught. Quoted
+// names are taken out first: in "Function 'parseV2' has a complexity of 16" the size is 16, not the 2 in the name.
 export function kindOf(file, m) {
   return `${file}|${m.ruleId}|${m.message.replace(/\d+/g, '#')}`;
 }
 export function sizeOf(m) {
-  const n = m.message.match(/\d+/);
+  const n = m.message.replace(/'[^']*'/g, '').match(/\d+/);
   return n ? Number(n[0]) : 0;
 }
 
@@ -44,6 +46,7 @@ export function compare(now, base) {
 }
 
 async function main() {
+  const { ESLint } = await import('eslint');
   const eslint = new ESLint({ cwd: root });
   const results = await eslint.lintFiles(['.']);
   const problems = [];
@@ -76,4 +79,12 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+// Was this file started directly (node scripts/lint.mjs), not imported by a test? Both sides are compared as real
+// paths: comparing the URL with the typed path as text was false for a folder with a space in its name and for a
+// path through a symlink, and then nothing ran and the check passed without looking at a single file.
+export function startedDirectly(metaUrl, argv1) {
+  if (!argv1) return false;
+  try { return realpathSync(fileURLToPath(metaUrl)) === realpathSync(argv1); } catch { return false; }
+}
+
+if (startedDirectly(import.meta.url, process.argv[1])) await main();
