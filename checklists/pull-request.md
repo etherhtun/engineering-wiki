@@ -18,6 +18,16 @@ Copy into the pull request description and tick each line.
 - [ ] Missing data is shown as missing — never as 0, a default or "clear"
 - [ ] Anything one person types that another sees is escaped
 - [ ] No secrets anywhere in the diff
+- [ ] No personal data in logs, URLs, tests or calls to outside services
+- [ ] New personal data: only what the feature needs, with a stated retention, included in export and delete
+- [ ] Calls to other services have timeouts; failures show "unavailable" with the last good value's age
+- [ ] Database change is additive, rehearsed on a local copy, with an undo note
+
+**AI-assisted work**
+- [ ] Reviewed line by line by the person merging it
+- [ ] Claims of "tested" backed by what was run and seen
+- [ ] No secrets or real personal data were put into a prompt
+- [ ] No tool attribution in commits, the pull request or the code
 
 **Screens**
 - [ ] Real `<button>` / `<a>` for everything clickable; works with the keyboard; focus is visible

@@ -5,7 +5,7 @@ Private. Changed only through pull requests, like code.
 
 | Folder / file | What is in it |
 |---|---|
-| [`STANDARD.md`](STANDARD.md) | **The golden standard.** The original; every project keeps a copy at its root |
+| [`STANDARD.md`](STANDARD.md) | **The golden standard** — principles, stack, system design, complexity, coding, security, data protection & privacy, design, accessibility, performance, observability, dependencies, testing, process, AI guardrails. The original; every project keeps a copy at its root |
 | [`checklists/`](checklists) | What to check on every pull request and every release |
 | [`setup/`](setup) | Starting a new project, and the shared lint settings (JavaScript and Python) |
 | [`decisions/`](decisions) | One short file per big choice, and why |
