@@ -1,6 +1,6 @@
 # Our Golden Standard — every app, new or existing
 
-Version 3 · December 2026 · applies to Daybook, Kairos Optix, Kairos Journal, Kairos Feeder and every new project.
+Version 4 · December 2026 · applies to Daybook, Kairos Optix, Kairos Journal, Kairos Feeder and every new project.
 
 This file is the rule book. The original lives in `engineering-wiki`; each project keeps a copy of it at its root.
 Each project's own guide (the notes file at its root) keeps only what is special to that project and says at
@@ -90,7 +90,8 @@ Changing the default for a project needs a short written decision (`decisions/` 
 | Parameters | ≤ 4, else one options object | ESLint `max-params` |
 | Line length | ≤ 120 characters | ESLint / Prettier · `ruff` |
 
-- Limits apply to **new and changed code**; old code is brought under them when it is next touched.
+- Limits apply to **new and changed code** (the lint baseline holds the old problems); old code is brought
+  under them when it is next touched, and the baseline shrinks.
 - An API handler is a **router**: it picks one small function per action (`listTasks`, `addTask`…). It
   never holds the actions itself.
 - Prefer early returns over nesting. Put tricky logic in **pure functions** (no screen, no database) so it
@@ -388,5 +389,6 @@ Whoever writes code in any of our projects — a person or a tool — MUST:
 | AI tool access | Branch-only access, no production credentials, merge by a person |
 | Model features | Fixed example inputs (including misuse) run before each change |
 
-Existing projects adopt the tools in **report-only** mode first (old code is listed, not blocked), then
-block on new and changed code, then pay down the worst files one at a time.
+Existing projects record what is there today in a **lint baseline** (`setup/lint.mjs`): old problems are listed,
+only new ones fail — a new problem, one more of a kind, or a function grown more complex — and the baseline shrinks
+as the worst files are paid down one at a time.
