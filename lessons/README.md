@@ -36,7 +36,7 @@ cannot say what it is (STANDARD 11).
 ### The repository was the website
 **What happened:** a site published its whole repository folder, so private notes, configuration and tests
 were served to anyone; preview deployments had no sign-in in front.
-**Rule:** publish by allowlist; previews behind the same sign-in as production (STANDARD 6.7).
+**Rule:** publish by allowlist; previews behind the same sign-in as production (STANDARD 6.16).
 
 ### A test double kinder than the vendor
 **What happened:** a fake data source in the tests always returned clean values; the real one returned
@@ -46,4 +46,4 @@ zeros in some cases and the code broke on the first live run.
 ### Sharing reviewed before it went live
 **What happened (good):** each sharing feature had an independent review before release, and each review
 found a real way in (a trashed notebook still open, a co-owner's ledger passed on, ids leaked).
-**Rule:** sharing features always get an independent review (STANDARD 6.10).
+**Rule:** sharing features always get an independent review (STANDARD 6.9).

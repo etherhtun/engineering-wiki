@@ -24,7 +24,7 @@ shared feature, a public path or an outside connection.
 | A member of something shared | Everything the role allows, and try for more | One gate per shared kind; role checked on every write; review |
 | Someone with a stolen app token | Call the API as the token's person | Token alone is not identity (Access JWT still required); rate limits |
 | A compromised dependency or tool | Run code at build or in the browser | Few pinned dependencies; CSP with no outside scripts; review |
-| Content we read (notes, feeds, web pages) | Carry hidden instructions or scripts | Escaping; model output treated as untrusted (section 17) |
+| Content we read (notes, feeds, web pages) | Carry hidden instructions or scripts | Escaping; model output treated as untrusted (STANDARD section 17) |
 
 **What we protect most:** money and trading data, health, private notes, sign-in tokens and keys, and the
 ability to act as someone (send, share, delete).
