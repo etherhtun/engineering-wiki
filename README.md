@@ -5,8 +5,11 @@ Private. Changed only through pull requests, like code.
 
 | Folder / file | What is in it |
 |---|---|
-| [`STANDARD.md`](STANDARD.md) | **The golden standard** — principles, stack, system design, complexity, coding, security, data protection & privacy, design, accessibility, performance, observability, dependencies, testing, process, AI guardrails. The original; every project keeps a copy at its root |
-| [`checklists/`](checklists) | What to check on every pull request and every release |
+| [`STANDARD.md`](STANDARD.md) | **The golden standard** — principles, stack, system design, complexity, coding, security, personal data, design, accessibility, performance, observability, dependencies, testing, process, AI guardrails. The original; every project keeps a copy at its root |
+| [`security/`](security) | The security guide: threat model, OWASP Top 10 mapping, access control patterns, headers, rate limits, secrets, files, logging, incidents |
+| [`privacy/`](privacy) | The personal data guide: PDPA / GDPR, the life of personal data, data map, retention, requests from people, outside services, breach plan, privacy notice |
+| [`checklists/`](checklists) | Every pull request, every release, security review, privacy review |
+| [`templates/`](templates) | Threat model, data map, incident report — copied into each project |
 | [`setup/`](setup) | Starting a new project, and the shared lint settings (JavaScript and Python) |
 | [`decisions/`](decisions) | One short file per big choice, and why |
 | [`lessons/`](lessons) | Things that went wrong and the rule each one produced |

@@ -1,6 +1,6 @@
 # Our Golden Standard — every app, new or existing
 
-Version 2 · December 2026 · applies to Daybook, Kairos Optix, Kairos Journal, Kairos Feeder and every new project.
+Version 3 · December 2026 · applies to Daybook, Kairos Optix, Kairos Journal, Kairos Feeder and every new project.
 
 This file is the rule book. The original lives in `engineering-wiki`; each project keeps a copy of it at its root.
 Each project's own guide (the notes file at its root) keeps only what is special to that project and says at
@@ -115,23 +115,65 @@ Changing the default for a project needs a short written decision (`decisions/` 
 
 ## 6. Security — MUST
 
-1. **Every query is scoped to the signed-in person** (`WHERE user_id = ?` from the verified identity —
-   never from the request body or a header anyone can send).
-2. **Sharing goes through ONE gate per shared thing**, which turns the person into a role first. Every
-   query after it uses the owner's id from the gate.
-3. Identity comes only from the **signed token** (Access JWT, verified), never from a plain header.
-4. **Authorisation on every route**, including file downloads and export links.
-5. **HTTPS + headers:** CSP (no outside scripts or fonts unless listed), HSTS, `X-Content-Type-Options`,
-   `Referrer-Policy`.
-6. **Rate limiting** on sign-in, invites, uploads and anything that sends email or notifications.
-7. **Publish by allowlist.** Only listed files are served; a new doc or config at the repo root stays
-   private by default. Preview deployments are behind the same sign-in as production.
-8. Access bypasses (public paths) are listed in the project guide, as narrow as possible, and re-checked
-   when touched.
-9. Anything one person types that another person sees is **escaped** when drawn.
-10. Sharing features get an **independent review** before they go live.
+The full guide, mapped to the OWASP Top 10, is [`security/README.md`](security/README.md); every new
+endpoint, sharing feature or outside connection goes through
+[`checklists/security-review.md`](checklists/security-review.md).
 
-## 7. Data protection & privacy — MUST
+**Identity and sessions**
+1. Sign-in is a proven provider (Cloudflare Access). We never store passwords or build our own login.
+2. The server trusts only the **signed token**, verified on every request (signature, expiry, audience,
+   issuer). A plain header, cookie value, query parameter or body field is never an identity.
+3. Sign-out ends the provider session and clears what the app keeps on the device.
+
+**Access control** (most of our real findings were here)
+4. **Deny by default.** A route with no explicit permission check does not exist.
+5. **Every query is scoped to the signed-in person** (`WHERE user_id = ?` with the id from the verified
+   identity), never an id taken from the request.
+6. **Sharing goes through ONE gate per shared kind of thing**, which turns the person into a role first;
+   every query after it binds the owner's id that the gate returned.
+7. An id in a request is a **request, not a right**: it is looked up through the gate; "not yours" and
+   "does not exist" give the same answer (404).
+8. **Roles are checked on the server for every write**; the screen hiding a button is a convenience only.
+9. Sharing features get an **independent review** before they go live.
+
+**Input and output**
+10. Every input is validated on the server against an allowlist (type, length, format, known values).
+11. **Parameterised queries only.** Never build SQL, shell commands or file paths from input.
+12. Anything one person typed that another sees is **escaped** where it is drawn; no `innerHTML` with
+    unescaped data.
+13. Uploads: allowed types checked by content, size limits, stored under a random key, served with
+    `Content-Disposition`, `nosniff` and a locked-down CSP, never run or rendered as a page.
+14. Outgoing requests go only to a **fixed list of hosts**; a URL from a person is never fetched by the
+    server (SSRF).
+
+**Platform**
+15. **HTTPS only**, with the baseline headers in `security/README.md`: CSP (no outside scripts, styles or
+    fonts), HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
+    `Permissions-Policy`.
+16. **Publish by allowlist**: only listed files are served. Preview deployments sit behind the same
+    sign-in as production. Public bypasses are listed in the project guide, as narrow as possible.
+17. **Rate limits** on sign-in-adjacent routes, invites, uploads, search, exports and anything that sends
+    email or notifications; request bodies and lists have size caps.
+18. Cross-site requests: CORS allows only our own origins; state-changing routes need the app's header
+    token as well as the sign-in cookie.
+
+**Secrets**
+19. Secrets live only in the platform's secret store; never in code, git history, logs, the browser or
+    a message. Each secret has one purpose, an owner and a rotation date (`security/README.md`).
+20. A secret that may have leaked is **rotated first**, investigated second.
+21. A secret the server must check (an API key a person holds) is stored **hashed**; a key the server must
+    use to sign is a platform secret, not a database row.
+
+**Supply chain and process**
+22. Dependencies pinned and few (section 13); secret scan and dependency audit in CI.
+23. `main` is protected; deploys come only from `main` (section 15).
+24. Security events are logged without personal data (section 12) and reviewed when something alerts.
+
+## 7. Personal data — MUST
+
+The full guide — the life of personal data from collection to deletion, PDPA and GDPR, requests from
+people, and the breach plan — is [`privacy/README.md`](privacy/README.md). A feature that touches personal
+data goes through [`checklists/privacy-review.md`](checklists/privacy-review.md).
 
 **Know the data**
 
@@ -139,30 +181,39 @@ Changing the default for a project needs a short written decision (`decisions/` 
 |---|---|---|
 | Public | App icons, the manifest | May be served without sign-in |
 | Internal | Config, logs without personal data | Team only |
-| Personal | Email, name, notes, tasks, journal, family dates | Owner only, or whom they share with |
-| Sensitive | Money, balances, health, trades, passwords, keys | Personal rules **plus** no copies outside the app, never in logs |
+| Personal | Email, name, notes, tasks, journal, family dates, device push addresses | Owner only, or whom they share with |
+| Sensitive | Money, balances, health, trades, location, identity numbers, keys | Personal rules **plus** never in logs, never to outside services, extra review |
 
 **Rules**
-1. **Collect the least.** Store only what a feature needs; no "might be useful later" fields.
-2. **Owner only by default.** Personal data is visible to its owner; sharing is an explicit act through
-   one gate (section 6).
-3. **Admins see counts, not content.** An admin screen shows sizes and totals — never titles, notes or
-   amounts of another person.
-4. **Encryption:** HTTPS everywhere; data at rest encrypted by the provider (D1, R2, KV); keys and tokens
-   stored as provider secrets; a key we keep in the database is stored **hashed** (SHA-256), never readable.
-5. **No personal data in logs, error reports, URLs or analytics.** Log ids and error codes, not emails,
-   titles or amounts.
-6. **No personal data to outside services** (APIs, analytics, AI providers) without the person's clear
-   consent for that purpose, and only the fields needed.
-7. **Export:** a person can download their own data in a readable format.
-8. **Delete:** deleting an item removes it (after a trash period the person can see); deleting an account
-   removes all its data; backups age out within **30 days**.
-9. **Backups** are as protected as the live data: same account, access limited, kept 30 days.
-10. **Retention:** every table with personal data has a stated retention (kept until deleted, or N days).
-11. **Breach:** contain it, find what was exposed and whose, write it up. Under Singapore's PDPA a
-    notifiable breach is reported to the PDPC within **3 calendar days** of deciding it is notifiable, and the
-    people affected are told as soon as practicable. Users in the EU bring GDPR (72 hours to the regulator).
-12. **Test data is fake.** Real personal data never goes into tests, screenshots, demos or issues.
+1. **Data map.** Every project keeps a data map (`templates/data-inventory.md`): each table and store, the
+   personal data in it, its class, who can see it, where it is copied, and how long it is kept. A new
+   table or field updates the map in the same pull request.
+2. **Purpose and least data.** Each personal field has a stated purpose; nothing is kept "in case".
+3. **Owner only by default.** Sharing is an explicit act by the owner, through one gate (section 6); what
+   other members see about each other (e.g. email address) is said on the invite screen.
+4. **Admins see counts, not content.** No admin screen shows another person's titles, notes, amounts,
+   health or messages.
+5. **Encryption:** HTTPS everywhere; storage encrypted at rest by the provider; secrets in the secret
+   store; keys people hold stored hashed.
+6. **Never in logs, error reports, URLs or analytics:** log an internal id and an error code, not an email,
+   title, amount or free text.
+7. **Outside services** receive personal data only when the feature needs it, the person has agreed to
+   that purpose, the provider is listed in the data map with where it stores data, and only the fields
+   needed are sent.
+8. **On the device:** what the app keeps in browser storage is the least needed, never sensitive in plain
+   view longer than needed, and cleared at sign-out.
+9. **People's rights, built in:** see their data (in the app), **download all of it** (one export), correct
+   it, **delete any item**, and **delete their account** (all their data, with a short grace period).
+   A request by message is answered within **30 days**.
+10. **Retention:** every store has a stated retention; trash and history are emptied on schedule; backups
+    age out within **30 days**, so a deleted account leaves the backups within 30 days.
+11. **Breach:** follow the plan in `privacy/README.md` — contain, assess, notify. Under Singapore's PDPA a
+    notifiable breach (significant harm, or 500 or more people) is reported to the PDPC **within 3
+    calendar days** of deciding it is notifiable, and the people affected are told as soon as practicable.
+    GDPR (people in the EU): the regulator within **72 hours** of becoming aware.
+12. **Test data is fake.** Real personal data never goes into tests, screenshots, demos, issues or prompts.
+13. **A named person** is responsible for personal data across our projects (the data protection officer
+    under the PDPA) and is the contact in the privacy notice.
 
 ## 8. Design
 
@@ -305,7 +356,8 @@ Whoever writes code in any of our projects — a person or a tool — MUST:
 - [ ] Complexity: no new function over cyclomatic 10 / cognitive 15
 - [ ] Server-side validation + queries scoped to the signed-in person
 - [ ] Anything shared goes through its one gate
-- [ ] No personal data in logs, URLs, tests or outside services; new personal fields have a stated retention
+- [ ] No personal data in logs, URLs, tests or outside services; data map updated for any new personal field
+- [ ] Security review / privacy review done when the change needs one (new endpoint, sharing, files, outside service, personal data)
 - [ ] Calls to other services have timeouts; a failed source shows "unavailable", never a blank or zero
 - [ ] Database change is additive, rehearsed locally, with an undo note
 - [ ] Real buttons/links, keyboard works, contrast holds, 44 px targets
@@ -329,6 +381,10 @@ Whoever writes code in any of our projects — a person or a tool — MUST:
 | Secrets committed by mistake | gitleaks in CI |
 | Dependency updates and known flaws | Dependabot + `npm audit` / `pip-audit` |
 | Personal data in logs | Review checklist; log helpers that take ids, not objects |
+| Access control | Gate tests in every project (someone else's id → 404, viewer write → 403, forged identity refused) |
+| Headers | A test that reads the headers file / live response against the baseline |
+| Personal data handling | Data map in each project, updated in the same pull request; privacy review |
+| People's rights | Tests for export (everything included) and account deletion (nothing left) |
 | AI tool access | Branch-only access, no production credentials, merge by a person |
 | Model features | Fixed example inputs (including misuse) run before each change |
 
