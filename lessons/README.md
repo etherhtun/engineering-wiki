@@ -8,7 +8,7 @@ why it was not noticed, the rule.
 clicking it opened the page; several follow-up changes passed every test while the arrow still did nothing.
 **Why unnoticed:** the check looked at the arrow; nothing clicked it. No test exercised a click.
 **Rule:** every clickable thing is a real `<button>` / `<a>`, never inside another link; anything clicked has
-a browser test; a change is done when it was used (STANDARD 7, 10).
+a browser test; a change is done when it was used (STANDARD 9, 14).
 
 ### Direct pushes to `main` went live half-done
 **What happened:** four pushes straight to `main` each deployed; one crashed the tests, the next three passed
@@ -25,18 +25,18 @@ end to end.
 **What happened:** a rule protected a table, but a second program also wrote to it, without the rule — and
 for months its rows replaced the right ones.
 **Rule:** count a table's writers before trusting a rule that protects it; the server refuses a writer that
-cannot say what it is (STANDARD 9).
+cannot say what it is (STANDARD 11).
 
 ### Missing data shown as a reading
 **What happened:** across several screens, a value that was not there was drawn as a real one — `0`, `50`,
 "clear", a hardcoded default — and looked trustworthy.
 **Rule:** absence is shown as absence; a proxy is labelled; a score with a missing input says it is partial
-(STANDARD principle 2, section 9).
+(STANDARD principle 2, section 11).
 
 ### The repository was the website
 **What happened:** a site published its whole repository folder, so private notes, configuration and tests
 were served to anyone; preview deployments had no sign-in in front.
-**Rule:** publish by allowlist; previews behind the same sign-in as production (STANDARD 5.7).
+**Rule:** publish by allowlist; previews behind the same sign-in as production (STANDARD 6.7).
 
 ### A test double kinder than the vendor
 **What happened:** a fake data source in the tests always returned clean values; the real one returned
@@ -46,4 +46,4 @@ zeros in some cases and the code broke on the first live run.
 ### Sharing reviewed before it went live
 **What happened (good):** each sharing feature had an independent review before release, and each review
 found a real way in (a trashed notebook still open, a co-owner's ledger passed on, ids leaked).
-**Rule:** sharing features always get an independent review (STANDARD 5.10).
+**Rule:** sharing features always get an independent review (STANDARD 6.10).

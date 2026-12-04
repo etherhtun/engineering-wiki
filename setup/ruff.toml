@@ -1,4 +1,4 @@
-# Shared lint settings for every Python project (STANDARD.md section 3).
+# Shared lint settings for every Python project (STANDARD.md section 4).
 # Cognitive complexity is checked separately: flake8 with flake8-cognitive-complexity (CCR001, max 15).
 line-length = 120
 target-version = "py311"
