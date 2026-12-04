@@ -1,0 +1,31 @@
+# Pull request checklist
+
+Copy into the pull request description and tick each line.
+
+**Scope**
+- [ ] One idea in this pull request; the title says what and why
+- [ ] On a branch — not pushed to `main`
+
+**Code**
+- [ ] No new or changed function over cyclomatic 10 / cognitive 15 / nesting 4
+- [ ] No new file over 400 lines; no line over 120 characters
+- [ ] No unused variables, no leftover `console.log` / `print`
+- [ ] Reuses the project's existing helpers and patterns; no new dependency (or the reason is written here)
+
+**Correctness and security**
+- [ ] Every input checked on the server
+- [ ] Every query scoped to the signed-in person; anything shared goes through its one gate
+- [ ] Missing data is shown as missing — never as 0, a default or "clear"
+- [ ] Anything one person types that another sees is escaped
+- [ ] No secrets anywhere in the diff
+
+**Screens**
+- [ ] Real `<button>` / `<a>` for everything clickable; works with the keyboard; focus is visible
+- [ ] Contrast ≥ 4.5:1 text, ≥ 3:1 icons; touch targets ≥ 44 px
+- [ ] Uses tokens and the 4 px spacing scale
+- [ ] Checked at 360, 390 and 1440 px, light and dark
+
+**Tests**
+- [ ] A test that fails if this change is undone
+- [ ] A browser test for anything clicked, dragged or typed
+- [ ] All checks green

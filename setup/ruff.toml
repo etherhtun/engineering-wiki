@@ -1,0 +1,28 @@
+# Shared lint settings for every Python project (STANDARD.md section 3).
+# Cognitive complexity is checked separately: flake8 with flake8-cognitive-complexity (CCR001, max 15).
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = [
+  "E", "F", "W",     # errors, unused names, whitespace
+  "B",               # likely bugs
+  "C901",            # cyclomatic complexity
+  "PLR0912",         # too many branches
+  "PLR0913",         # too many arguments
+  "PLR0915",         # too many statements
+  "T20",             # leftover print()
+  "S",               # security (bandit rules)
+]
+
+[lint.mccabe]
+max-complexity = 15        # aim ≤ 10 in review, fail above 15
+
+[lint.pylint]
+max-args = 4
+max-branches = 15
+max-statements = 60
+
+[lint.per-file-ignores]
+"tests/**" = ["S101", "T20", "PLR0915"]
+"scripts/**" = ["T20"]

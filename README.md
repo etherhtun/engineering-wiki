@@ -1,0 +1,31 @@
+# engineering-wiki
+
+How we build every app: the rules, the checklists, the setup, the decisions and what we learned.
+Private. Changed only through pull requests, like code.
+
+| Folder / file | What is in it |
+|---|---|
+| [`STANDARD.md`](STANDARD.md) | **The golden standard.** The original; every project keeps a copy at its root |
+| [`checklists/`](checklists) | What to check on every pull request and every release |
+| [`setup/`](setup) | Starting a new project, and the shared lint settings (JavaScript and Python) |
+| [`decisions/`](decisions) | One short file per big choice, and why |
+| [`lessons/`](lessons) | Things that went wrong and the rule each one produced |
+| [`sync/`](sync) | The script that copies `STANDARD.md` into each project as a pull request |
+
+## Projects that follow it
+
+| Project | Kind | Stack |
+|---|---|---|
+| daybook | Personal daily portal (web app) | JavaScript on Cloudflare Workers, D1, R2, KV, Access |
+| kairos-optix | Options signal portal (web app) | JavaScript on Cloudflare Pages + Functions, D1, KV |
+| kairos-journal | Trading journal (web app) | JavaScript on Cloudflare Pages + Functions, D1, R2, KV |
+| kairos-feeder | Market data service | Python on a VM (systemd) |
+
+## Changing the standard
+
+1. Open a pull request here that changes `STANDARD.md` and raises its **Version** line.
+2. Say in the pull request why — a lesson, a decision, or a rule that did not work.
+3. After merging, run [`sync/sync-standard.mjs`](sync/sync-standard.mjs): it opens a pull request in each
+   project with the new copy. Each project merges it like any other change.
+
+A project may differ from the standard only where its own guide says so, with the reason.
