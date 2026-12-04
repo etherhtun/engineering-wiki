@@ -24,11 +24,11 @@ Cloudflare Access — no build step. A project that needs something else writes 
    "test": "node scripts/lint.mjs && npm run types && node --test tests/*.test.js"
    ```
 4. Pin Node with `.node-version`.
+5. `.github/workflows/test.yml` runs `npm ci` then `npm test` on every pull request.
 6. **Lint baseline.** A new project starts with an empty baseline: every problem fails. An existing project runs
    `npm run lint:baseline` once to record what is there today (`lint-baseline.json`, committed); from then on only
    NEW problems fail — a new one, one more of a kind in a file, or a function grown more complex than it was. After
    old ones are fixed, run it again so the baseline shrinks. Never run it to hide a new problem.
-5. `.github/workflows/test.yml` runs `npm ci` then `npm test` on every pull request.
 
 ## 3. Cloudflare
 1. One Worker with static assets. **Publish by allowlist** (`.assetsignore` starting with `/*`, then only
