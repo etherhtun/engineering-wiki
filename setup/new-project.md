@@ -15,15 +15,20 @@ Cloudflare Access — no build step. A project that needs something else writes 
 ## 2. Tooling
 1. `npm init -y`, then pin the tools as dev dependencies with a committed `package-lock.json`:
    `wrangler`, `eslint`, `eslint-plugin-sonarjs`, `typescript` (for `tsc --checkJs` only), `@playwright/test`.
-2. Copy `setup/eslint.config.mjs` from this wiki to the project root.
+2. Copy `setup/eslint.config.mjs` to the project root and `setup/lint.mjs` to `scripts/lint.mjs`.
 3. `package.json` scripts:
    ```json
-   "lint": "eslint .",
+   "lint": "node scripts/lint.mjs",
+   "lint:baseline": "node scripts/lint.mjs --update",
    "types": "tsc --noEmit --allowJs --checkJs",
-   "test": "npm run lint && npm run types && node --test tests/*.test.js"
+   "test": "node scripts/lint.mjs && npm run types && node --test tests/*.test.js"
    ```
 4. Pin Node with `.node-version`.
-5. `.github/workflows/test.yml` runs `npm ci && npm test` on every pull request.
+6. **Lint baseline.** A new project starts with an empty baseline: every problem fails. An existing project runs
+   `npm run lint:baseline` once to record what is there today (`lint-baseline.json`, committed); from then on only
+   NEW problems fail — a new one, one more of a kind in a file, or a function grown more complex than it was. After
+   old ones are fixed, run it again so the baseline shrinks. Never run it to hide a new problem.
+5. `.github/workflows/test.yml` runs `npm ci` then `npm test` on every pull request.
 
 ## 3. Cloudflare
 1. One Worker with static assets. **Publish by allowlist** (`.assetsignore` starting with `/*`, then only
