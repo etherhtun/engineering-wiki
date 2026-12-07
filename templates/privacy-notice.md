@@ -22,7 +22,7 @@ We do not sell your data, use it for advertising, or track you across other site
 - **You.** Everything you create is yours alone unless you share it.
 - **People you share with**, as far as you allow (for example, a shared ledger or notebook). They can see
   your name and email address.
-- **Our service providers**, only to run the app: <Cloudflare — hosting, database and file storage, region
+- **Our service providers**, only to run the app: <hosting provider — hosting, database and file storage, region
   …>, <push notification services — device address and an encrypted message>. They may not use your data
   for anything else.
 - Nobody else, unless the law requires it.

@@ -13,7 +13,7 @@ One page. Updated when a shared feature, public path or outside connection is ad
 ## Ways in
 | Entry point | Who can reach it | How it is protected |
 |---|---|---|
-| All app routes | Signed-in people | Access JWT verified; user_id scoping |
+| All app routes | Signed-in people | Identity provider's signed token verified; user_id scoping |
 | <public path> | Anyone | <why it is public; what it can do> |
 | <shared kind> | Members | Gate `<name>`; roles <…> |
 | <outside service called> | — | Fixed host; timeout; what we send |

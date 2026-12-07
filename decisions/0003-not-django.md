@@ -13,5 +13,6 @@ Django (a Python web framework) is not used for our web apps by default.
 - Moving an existing app would be a rewrite with nothing new for the people using it.
 
 ## When it would be the right choice
-A new app that is mostly forms, tables and an admin back office, run on an ordinary server, by people who
-work in Python. That project writes its own decision first.
+A server app: mostly forms, tables and an admin back office, heavy jobs or background workers, or team data,
+run on an ordinary server by people who work in Python. That is the server-app platform in STANDARD section 13,
+set up as in `setup/new-project.md` section 6.

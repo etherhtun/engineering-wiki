@@ -17,7 +17,7 @@ log or outside service. Last reviewed: <date>.
 ## Outside services
 | Service | Receives | Why | Stored where | Keeps / trains? |
 |---|---|---|---|---|
-| <Cloudflare (hosting, D1, R2)> | Everything (as our processor) | Hosting | <region> | No training |
+| <hosting provider, e.g. Cloudflare (Workers, D1, R2)> | Everything (as our processor) | Hosting | <region> | No training |
 | <push service> | Device address, encrypted message | Notifications | Provider | — |
 
 ## Logs

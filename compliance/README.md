@@ -2,6 +2,9 @@
 
 What we do to meet our legal duties, what we deliberately do not pursue yet, and when to revisit.
 
+This page covers **our own projects**. A project built for an employer follows the employer's data protection
+officer and policies; this page and its evidence log do not apply to it.
+
 ## What applies
 
 | Scheme | Applies to us | What we do |
@@ -11,18 +14,18 @@ What we do to meet our legal duties, what we deliberately do not pursue yet, and
 | CSA Cyber Essentials / Cyber Trust | Optional | Not pursued — see "Revisit when" |
 | SOC 2 / ISO 27001 | Only if a business customer requires it | Not pursued |
 | PCI DSS | Only if we handle card numbers | Avoided: payments, if ever, go through a provider that holds the card data |
-| MAS technology risk rules | Licensed financial institutions only | Not applicable; our trading apps are personal / educational, not licensed advice |
+| Sector rules (e.g. MAS technology risk management) | Regulated businesses only (e.g. licensed financial institutions) | Not applicable to our own apps; check before building for a regulated business |
 
 ## The three things we keep
 
 1. **A privacy notice for each app other people use** — from [`templates/privacy-notice.md`](../templates/privacy-notice.md),
    reachable before sign-in, updated when what we collect, why, or who receives it changes.
-2. **A data protection officer** — the person responsible for personal data across our projects and the
+2. **A data protection officer** — the person responsible for personal data across our own projects and the
    contact in every privacy notice:
 
    | Role | Name | Contact |
    |---|---|---|
-   | Data protection officer | `<name>` | `<email for personal data requests>` |
+   | Data protection officer | rwh | rw.htun@gmail.com |
 
 3. **An evidence log** — [`evidence-log.md`](evidence-log.md): one dated line each time a control is carried out,
    so "we do this" can be shown, not just said.
