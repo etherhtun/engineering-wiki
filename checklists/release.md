@@ -1,7 +1,7 @@
 # Release checklist
 
 1. **Merged through a pull request** with every check green.
-2. **Version raised** if what the app shows changed, so every device reloads into it (the project guide says
+2. **Version raised** if what the app shows changed, so every device reloads into it (the project's README says
    where the version lives).
 3. **Database change?** Rehearsed on a local copy first; the undo file sits beside it; the code works with
    and without the change applied, so the order of deploy and migration does not matter.

@@ -27,7 +27,7 @@ Done by someone other than the author. Tick every line or write why it does not 
 **Secrets and platform**
 - [ ] No secret added to code, logs, the browser or the diff; new secrets in the register with an owner
 - [ ] Headers unchanged or tightened; any CSP loosening written down with its reason
-- [ ] New public path? Listed in the project guide, as narrow as possible, and in the threat model
+- [ ] New public path? Listed in the project's docs, as narrow as possible, and in the threat model
 
 **Logging**
 - [ ] Refusals and errors logged with id, route, code — no personal data

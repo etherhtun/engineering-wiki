@@ -79,7 +79,7 @@ Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 ```
 
-- Loosen a directive only for a named need, written in the project guide (e.g. `blob:` for PDFs,
+- Loosen a directive only for a named need, written in the project's docs (e.g. `blob:` for PDFs,
   the sign-in provider in `manifest-src`). `'unsafe-inline'` and `'unsafe-eval'` for scripts are never
   allowed; for styles only while inline `style=` attributes remain, with a plan to remove them.
 - A permission the app really uses (e.g. `camera=(self)` for scanning receipts) is allowed for `self` only.
@@ -106,7 +106,7 @@ when to try again, and the event is logged.
 | Where they live | The platform's secret store (Cloudflare secrets, the Git host's CI variables, the VM's root-only environment file) |
 | Never in | Code, git history, logs, the browser, issues, messages, prompts, screenshots |
 | One secret, one purpose | A token for signing links is not the API token; each has its own name |
-| A register | The project guide lists each secret: name, purpose, who can change it, last rotated |
+| A register | The project's docs list each secret (names only, never values): name, purpose, who can change it, last rotated |
 | Rotation | Yearly, when someone leaves, and **at once** if it may have leaked |
 | In the database | Keys people hold: hashed. Keys the server uses to sign: not in the database |
 | Local development | `.dev.vars` / `.env` are in `.gitignore`; examples hold placeholders only |

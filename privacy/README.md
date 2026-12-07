@@ -13,7 +13,8 @@ Contents: [The law](#1-the-law-we-follow) · [Life of personal data](#2-the-life
 
 ## 1. The law we follow
 
-We are based in Singapore, so the **Personal Data Protection Act (PDPA)** applies to every project. If an app
+We are based in Singapore, so the **Personal Data Protection Act (PDPA)** applies to every project of our own
+(a project built for an employer follows the employer's policies). If an app
 has users in the EU or UK, **GDPR / UK GDPR** applies to their data as well; designing to the stricter of the
 two keeps one way of working.
 

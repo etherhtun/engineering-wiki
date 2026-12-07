@@ -2,6 +2,9 @@
 
 What we do to meet our legal duties, what we deliberately do not pursue yet, and when to revisit.
 
+This page covers **our own projects**. A project built for an employer follows the employer's data protection
+officer and policies; this page and its evidence log do not apply to it.
+
 ## What applies
 
 | Scheme | Applies to us | What we do |
@@ -17,7 +20,7 @@ What we do to meet our legal duties, what we deliberately do not pursue yet, and
 
 1. **A privacy notice for each app other people use** — from [`templates/privacy-notice.md`](../templates/privacy-notice.md),
    reachable before sign-in, updated when what we collect, why, or who receives it changes.
-2. **A data protection officer** — the person responsible for personal data across our projects and the
+2. **A data protection officer** — the person responsible for personal data across our own projects and the
    contact in every privacy notice:
 
    | Role | Name | Contact |

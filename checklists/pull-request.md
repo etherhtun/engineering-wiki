@@ -29,7 +29,8 @@ Copy into the pull request description and tick each line.
 - [ ] Reviewed line by line by the person merging it
 - [ ] Claims of "tested" backed by what was run and seen
 - [ ] No secrets or real personal data were put into a prompt
-- [ ] No tool attribution in commits, the pull request or the code
+- [ ] No tool attribution, emoji or AI-tool files (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`) in commits,
+      the request or the code
 
 **Screens**
 - [ ] Real `<button>` / `<a>` for everything clickable; works with the keyboard; focus is visible
