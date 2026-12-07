@@ -26,7 +26,7 @@ shared feature, a public path or an outside connection.
 | A compromised dependency or tool | Run code at build or in the browser | Few pinned dependencies; CSP with no outside scripts; review |
 | Content we read (notes, feeds, web pages) | Carry hidden instructions or scripts | Escaping; model output treated as untrusted (STANDARD section 16) |
 
-**What we protect most:** money and trading data, health, private notes, sign-in tokens and keys, and the
+**What we protect most:** money and financial data, health, private notes, sign-in tokens and keys, and the
 ability to act as someone (send, share, delete).
 
 ## 2. OWASP Top 10: how each is closed

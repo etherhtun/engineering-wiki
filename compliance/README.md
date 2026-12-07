@@ -14,7 +14,7 @@ officer and policies; this page and its evidence log do not apply to it.
 | CSA Cyber Essentials / Cyber Trust | Optional | Not pursued — see "Revisit when" |
 | SOC 2 / ISO 27001 | Only if a business customer requires it | Not pursued |
 | PCI DSS | Only if we handle card numbers | Avoided: payments, if ever, go through a provider that holds the card data |
-| MAS technology risk rules | Licensed financial institutions only | Not applicable; our trading apps are personal / educational, not licensed advice |
+| Sector rules (e.g. MAS technology risk management) | Regulated businesses only (e.g. licensed financial institutions) | Not applicable to our own apps; check before building for a regulated business |
 
 ## The three things we keep
 

@@ -15,16 +15,6 @@ Private. Changed only through pull requests, like code.
 | [`decisions/`](decisions) | One short file per big choice, and why |
 | [`lessons/`](lessons) | Things that went wrong and the rule each one produced |
 
-## Projects that follow it
-
-| Project | Kind | Stack |
-|---|---|---|
-| daybook | Personal daily portal (web app) | JavaScript on Cloudflare Workers, D1, R2, KV, Access |
-| kairos-optix | Options signal portal (web app) | JavaScript on Cloudflare Pages + Functions, D1, KV |
-| kairos-journal | Trading journal (web app) | JavaScript on Cloudflare Pages + Functions, D1, R2, KV |
-| kairos-feeder | Market data service | Python on a VM (systemd) |
-| ninjas-ops | Network management portal (work, on GitLab) | Django, PostgreSQL, Docker Compose on a VM |
-
 ## Changing the standard
 
 1. Open a pull request here that changes `STANDARD.md` and raises its **Version** line.

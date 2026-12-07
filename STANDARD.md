@@ -325,7 +325,7 @@ saying how it gives each of these:
 | Kind of project | Default | Why |
 |---|---|---|
 | Small web app / API | Plain JavaScript (ES modules), no build step, on **Cloudflare**: Workers, D1 (SQLite), R2 (files), KV (cache only), Access (sign-in) | One language front and back, nothing to compile, free tier, global (decision 0001) |
-| Data jobs, broker / market feeds | **Python 3.11+** with type hints, as a service on a VM | The libraries live in Python (decision 0002) |
+| Data jobs, feeds, vendor SDKs | **Python 3.11+** with type hints, as a service on a VM | The libraries live in Python (decision 0002) |
 | Server app: heavy jobs, background workers, team data | **Django + PostgreSQL** in Docker Compose on a VM | The work is on the server; Django brings tested sign-in, admin and migrations (decision 0003) |
 | Anything else | Write a decision first | |
 
