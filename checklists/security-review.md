@@ -5,7 +5,7 @@ Done by someone other than the author. Tick every line or write why it does not 
 
 **Identity and access**
 - [ ] Every new route checks the verified sign-in; nothing reads identity from a header, body or query
-- [ ] Every query binds the signed-in person's id, or the owner id returned by the one gate
+- [ ] Every query binds the signed-in person's id, or the owner id / role returned by the one gate (team apps: the team's permission check)
 - [ ] Ids from the request are looked up through the gate; "not yours" gives 404, like "not found"
 - [ ] Roles are checked on the server for every write; viewers cannot write by calling the API directly
 - [ ] A second way into a shared thing goes through the same gate and never gives more than the owner could

@@ -1,0 +1,16 @@
+// Type checking for plain JavaScript (STANDARD.md section 2): copy to the project root.
+// npm run types = tsc -p jsconfig.json (tsc reads comments in this file).
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "skipLibCheck": true
+  },
+  "include": ["**/*.js", "**/*.mjs"],
+  "exclude": ["node_modules", "**/vendor/**", ".wrangler", "dist", "coverage", "playwright-report", "test-results"]
+}

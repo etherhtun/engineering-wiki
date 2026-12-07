@@ -1,7 +1,7 @@
 # Security guide
 
 How we keep our apps safe, in detail. `STANDARD.md` section 6 holds the rules; this guide explains them,
-gives the exact settings, and maps them to the **OWASP Top 10 (2021)** so nothing common is missed.
+gives the exact settings, and maps them to the **OWASP Top 10 (2025)** so nothing common is missed.
 
 Contents: [Threat model](#1-threat-model) · [OWASP Top 10](#2-owasp-top-10-how-each-is-closed) ·
 [Access control patterns](#3-access-control-patterns) · [Headers](#4-baseline-headers) ·
@@ -19,30 +19,30 @@ shared feature, a public path or an outside connection.
 
 | Who | What they can do | Main defence |
 |---|---|---|
-| A stranger on the internet | Reach any public URL, send any request | Cloudflare Access in front of everything; tiny public allowlist |
+| A stranger on the internet | Reach any public URL, send any request | The identity provider in front of everything (Cloudflare Access by default); tiny public allowlist |
 | A signed-in person | Send any request with their own valid sign-in, change ids, replay | Server-side gates on every query; ids never trusted |
 | A member of something shared | Everything the role allows, and try for more | One gate per shared kind; role checked on every write; review |
-| Someone with a stolen app token | Call the API as the token's person | Token alone is not identity (Access JWT still required); rate limits |
+| Someone with a stolen app token | Call the API as the token's person | Token alone is not identity (the provider's signed token still required); rate limits |
 | A compromised dependency or tool | Run code at build or in the browser | Few pinned dependencies; CSP with no outside scripts; review |
-| Content we read (notes, feeds, web pages) | Carry hidden instructions or scripts | Escaping; model output treated as untrusted (STANDARD section 17) |
+| Content we read (notes, feeds, web pages) | Carry hidden instructions or scripts | Escaping; model output treated as untrusted (STANDARD section 16) |
 
 **What we protect most:** money and trading data, health, private notes, sign-in tokens and keys, and the
 ability to act as someone (send, share, delete).
 
 ## 2. OWASP Top 10: how each is closed
 
-| OWASP 2021 | Our rule | How it is checked |
+| OWASP 2025 | Our rule | How it is checked |
 |---|---|---|
-| **A01 Broken access control** | Deny by default; `user_id` on every query; one gate per shared kind; ids looked up through the gate; 404 for "not yours" | Tests per gate: someone else's id gives 404; a viewer's write gives 403; review of every sharing change |
-| **A02 Cryptographic failures** | HTTPS + HSTS; provider encryption at rest; keys people hold stored hashed (SHA-256); signing keys as platform secrets; Web Crypto only, no hand-made crypto | Header test; review |
-| **A03 Injection** | Parameterised queries; no SQL/shell/path from input; escape on output; model output untrusted | Lint rule against string-built SQL where possible; tests with `'`, `<script>`, `../` |
-| **A04 Insecure design** | Threat model per project; design note per big feature; limits on everything (sizes, counts, rates) | `decisions/` and the threat model reviewed with the feature |
-| **A05 Security misconfiguration** | Baseline headers; publish by allowlist; previews behind sign-in; no debug or dev identity in production | Header test; a test that dev-only identities refuse non-local requests |
-| **A06 Vulnerable and outdated components** | Few, pinned dependencies; Dependabot; audit in CI; vendored code with its version | CI audit; monthly update pull requests |
-| **A07 Identification and authentication failures** | Proven provider; signed token verified on every request (signature, expiry, audience, issuer); never a plain header | Tests that a forged header or a bad token is refused |
-| **A08 Software and data integrity failures** | Deploy only from `main` via CI; lock files committed; no outside scripts at run time; backups verifiable | Branch protection; CSP |
-| **A09 Security logging and monitoring failures** | Log refusals and errors with id + route + code; alerts for silent failures | Section 8 below |
-| **A10 Server-side request forgery** | Server fetches only a fixed list of hosts; never a URL a person typed | Review; a constant list of allowed hosts in code |
+| **A01 Broken access control** (SSRF is now part of it) | Deny by default; `user_id` on every query; one gate per shared kind; ids looked up through the gate; 404 for "not yours"; the server fetches only a fixed list of hosts, never a URL a person typed | Tests per gate: someone else's id gives 404; a viewer's write gives 403; review of every sharing change; a constant list of allowed hosts in code |
+| **A02 Security misconfiguration** | Baseline headers; publish by allowlist; previews behind sign-in; no debug or dev identity in production | Header test; a test that dev-only identities refuse non-local requests |
+| **A03 Software supply chain failures** | Few, pinned dependencies; lock files committed; updates reviewed, never automatic; vendored code with its version and licence; no outside scripts at run time | `npm audit` / `pip-audit` before each release; review of each update; CSP |
+| **A04 Cryptographic failures** | HTTPS + HSTS; provider encryption at rest; keys people hold stored hashed (SHA-256); signing keys as platform secrets; Web Crypto only, no hand-made crypto | Header test; review |
+| **A05 Injection** | Parameterised queries; no SQL/shell/path from input; escape on output; model output untrusted | Lint rule against string-built SQL where possible; tests with `'`, `<script>`, `../` |
+| **A06 Insecure design** | Threat model per project; design note per big feature; limits on everything (sizes, counts, rates) | `decisions/` and the threat model reviewed with the feature |
+| **A07 Authentication failures** | Proven provider; signed token verified on every request (signature, expiry, audience, issuer); never a plain header; cookies `Secure`, `HttpOnly`, `SameSite` | Tests that a forged header or a bad token is refused |
+| **A08 Software or data integrity failures** | Deploy only from `main`; nobody pushes to `main`; backups verifiable | Protected branch where the host allows it; restore drill twice a year |
+| **A09 Security logging and alerting failures** | Log refusals and errors with id + route + code; alerts for silent failures | Section 8 below |
+| **A10 Mishandling of exceptional conditions** | Every outside call has a timeout; errors handled and told in words, never swallowed; a check that errors refuses (fails closed); a failed source shows "unavailable", never zero | Tests of failure paths (timeout, empty answer, bad input); review |
 
 ## 3. Access control patterns
 
@@ -95,7 +95,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 | Ordinary reads and writes | 600 / minute | Runaway clients |
 | Public or token-only paths (e.g. a device posting data) | 60 / hour per key | Stolen keys |
 
-Use the platform's rate limiting (Cloudflare rate limiting rules or the Workers rate-limit binding) where it
+Use the platform's rate limiting (on Cloudflare: rate limiting rules or the Workers rate-limit binding) where it
 fits; otherwise a counter per person per window in the database. A limit answers **429** with words saying
 when to try again, and the event is logged.
 
@@ -103,14 +103,14 @@ when to try again, and the event is logged.
 
 | Rule | How |
 |---|---|
-| Where they live | The platform's secret store (Cloudflare secrets, the VM's root-only environment file) |
+| Where they live | The platform's secret store (Cloudflare secrets, the Git host's CI variables, the VM's root-only environment file) |
 | Never in | Code, git history, logs, the browser, issues, messages, prompts, screenshots |
 | One secret, one purpose | A token for signing links is not the API token; each has its own name |
 | A register | The project guide lists each secret: name, purpose, who can change it, last rotated |
 | Rotation | Yearly, when someone leaves, and **at once** if it may have leaked |
 | In the database | Keys people hold: hashed. Keys the server uses to sign: not in the database |
 | Local development | `.dev.vars` / `.env` are in `.gitignore`; examples hold placeholders only |
-| Scanning | gitleaks on every pull request; a found secret is rotated, then removed from history |
+| Scanning | `gitleaks git` before each release (and in CI where there is CI); a found secret is rotated, then removed from history |
 
 ## 7. Uploads and files
 

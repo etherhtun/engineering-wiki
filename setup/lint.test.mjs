@@ -1,4 +1,5 @@
-// Tests for setup/lint.mjs:  node --test setup/   (needs no install — ESLint is loaded only when the lint runs)
+// Tests for setup/lint.mjs:  node --test setup/lint.test.mjs
+// (needs no install — ESLint is loaded only when the lint runs)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, copyFileSync, symlinkSync, realpathSync } from 'node:fs';

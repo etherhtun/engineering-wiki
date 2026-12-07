@@ -1,4 +1,4 @@
-// Lint with a baseline (engineering standard, section 4): every problem ESLint finds is compared with
+// Lint with a baseline (engineering standard, section 2): every problem ESLint finds is compared with
 // lint-baseline.json. Problems already there are listed as a count; only NEW ones fail — a new problem, one more of
 // a kind than before, or a function that got more complex than it was. Fixed ones are reported so the baseline can
 // shrink:  node scripts/lint.mjs            check (npm test runs this)

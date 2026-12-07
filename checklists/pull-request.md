@@ -4,11 +4,13 @@ Copy into the pull request description and tick each line.
 
 **Scope**
 - [ ] One idea in this pull request; the title says what and why
-- [ ] On a branch — not pushed to `main`
+- [ ] On a branch, in a pull / merge request — not pushed to `main`
 
 **Code**
-- [ ] No new or changed function over cyclomatic 10 / cognitive 15 / nesting 4
-- [ ] No new file over 400 lines; no line over 120 characters
+- [ ] Inside the limits of STANDARD section 2: cyclomatic 15, cognitive 20, nesting 4, 4 parameters,
+      120 characters a line, 800 lines a file (aim lower: 10 / 15 / 3, files ≤ 400)
+- [ ] Each changed function can be said in one sentence; names say what things are
+- [ ] Nothing copied that could be called; no dead or commented-out code; comments say why
 - [ ] No unused variables, no leftover `console.log` / `print`
 - [ ] Reuses the project's existing helpers and patterns; no new dependency (or the reason is written here)
 
@@ -38,4 +40,4 @@ Copy into the pull request description and tick each line.
 **Tests**
 - [ ] A test that fails if this change is undone
 - [ ] A browser test for anything clicked, dragged or typed
-- [ ] All checks green
+- [ ] Tests passed before merge (`npm test` / `pytest`), on your machine or in CI

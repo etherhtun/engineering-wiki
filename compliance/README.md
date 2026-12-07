@@ -22,7 +22,7 @@ What we do to meet our legal duties, what we deliberately do not pursue yet, and
 
    | Role | Name | Contact |
    |---|---|---|
-   | Data protection officer | `<name>` | `<email for personal data requests>` |
+   | Data protection officer | rwh | rw.htun@gmail.com |
 
 3. **An evidence log** — [`evidence-log.md`](evidence-log.md): one dated line each time a control is carried out,
    so "we do this" can be shown, not just said.

@@ -1,9 +1,9 @@
-# 0001 — Web apps are plain JavaScript on Cloudflare, without a build step
+# 0001 — Small web apps default to plain JavaScript on Cloudflare, without a build step
 
-**Status:** accepted · December 2026
+**Status:** accepted · December 2026 · narrowed by [0005](0005-platform-neutral-standard.md): the default, not the only choice
 
 ## Decision
-Web apps use plain JavaScript (ES modules) in the browser and in a Cloudflare Worker, with D1 (SQLite) for
+Small web apps use plain JavaScript (ES modules) in the browser and in a Cloudflare Worker, with D1 (SQLite) for
 data, R2 for files, KV for cache and Cloudflare Access for sign-in. There is no build step: the files in the
 repository are the files that run. Types come from JSDoc comments checked by `tsc --checkJs`.
 

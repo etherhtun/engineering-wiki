@@ -38,7 +38,7 @@ a one-month answer to requests, and breach reports to the regulator within 72 ho
 | Stage | Rules |
 |---|---|
 | **Collect** | Only fields with a stated purpose; say why on the screen that asks; optional fields are optional; no collection from other people's devices or contacts without them knowing |
-| **Store** | In the project's own database or object storage, in its own account; classified in the data map; encrypted at rest by the provider; sensitive data never in KV caches, logs or browser storage longer than needed |
+| **Store** | In the project's own database or object storage, in its own account; classified in the data map; encrypted at rest by the provider; sensitive data never in caches, logs or browser storage longer than needed |
 | **Use** | Only for the stated purpose; computed on the server with the owner's permission; nothing profiled or sold; analytics (if any) without personal data |
 | **Share** | Only by the owner's explicit act, through the sharing gate; the screen says what others will see (e.g. your email); never to another app or company without consent |
 | **Keep** | For the retention in section 4; trash and history emptied on schedule |
